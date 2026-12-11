@@ -1,45 +1,29 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 
-import Footer from "./_components/UI/Footer/Footer";
-import Header from "./_components/UI/Header/Header";
+import { SiteFooter, SiteHeader } from "./_components/UI/SiteShell";
 import "./_styles/globals.css";
+import { pageMetadata, site } from "./data/site";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
+const homeTitle = `${site.name} | ${site.role}`;
 
 export const metadata: Metadata = {
-  title: "Kaique Ferraz de Jesus - Portfolio",
-  description:
-    "Portfolio of Kaique Ferraz de Jesus, a passionate software engineer with a strong background in fullStack development.",
+  ...pageMetadata(homeTitle, site.description, "/"),
+  metadataBase: new URL(site.url),
+  title: { default: homeTitle, template: "%s | Kaique Ferraz" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt" className="dark">
-      <body
-        className={`${inter.className} relative min-h-screen antialiased bg-background flex flex-col text-primary-600`}
-      >
-        {/* Top Glow Layer */}
-        <div className="absolute inset-x-0 top-0 h-200 -z-10 overflow-hidden">
-          <div className="absolute -top-40 left-[-10%] w-125 h-125 bg-accent/20 blur-[180px] rounded-full" />
-          <div className="absolute -top-40 right-[-10%] w-125 h-125 bg-accent/20 blur-[180px] rounded-full" />
-        </div>
-
-        <Header />
-
-        <main className="flex-1 px-6">
-          <div className="max-w-7xl mx-auto pb-2 w-full flex flex-col">{children}</div>
+    <html lang="en" data-scroll-behavior="smooth">
+      <body className="text-primary">
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main-content" tabIndex={-1}>
+          {children}
         </main>
-
-        <Footer />
+        <SiteFooter />
       </body>
     </html>
   );

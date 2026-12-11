@@ -1,33 +1,21 @@
 export const experiences = [
   {
-    company: "Ipiranga",
-    logo: "/Images/work/ipiranga-logo.jpeg",
-    period: "Oct 2023 — Present",
+    engagement: "O2B · Ipiranga client engagement",
     role: "Mid-level Site Reliability Engineer",
-
-    description:
-      "Improving reliability, observability, and operational efficiency for critical production systems through automation and resilient architecture.",
-
+    period: "2023–present",
     highlights: [
-      "Led reliability initiatives for a multidisciplinary engineering team",
-      "Delivered 45+ improvements across production systems",
-      "Increased core application availability by 70%",
+      { label: "AI-assisted triage", detail: "Built an AI-assisted workflow that classifies incidents, gathers context, and opens Jira tickets with a first-pass assessment for responders." },
+      { label: "Automated recovery", detail: "Automated a controlled IIS restart with Datadog and AWS, cutting recovery time from 30 minutes to 2 minutes for one recurring production failure." },
+      { label: "Production standards", detail: "Designed and implemented the Datadog, AWS, and Kubernetes observability standard adopted by the team. Led initiatives with Engineering and Product on critical applications running on AWS." },
     ],
   },
-
   {
-    company: "Webmotors",
-    logo: "/Images/work/webmotors-logo.png",
-    period: "Dec 2021 — Oct 2023",
+    engagement: "Webmotors project",
     role: "Junior Site Reliability Engineer",
-
-    description:
-      "Supported reliability and infrastructure initiatives for a large-scale automotive marketplace platform.",
-
+    period: "2021–2023",
     highlights: [
-      "Built JavaScript automations integrated into CI/CD pipelines",
-      "Managed AWS infrastructure including EC2, ECS, and ALB",
-      "Reduced production incidents by 60% in the main search system",
+      { label: "Delivery automation", detail: "Built JavaScript automation for CI/CD pipelines to improve release stability." },
+      { label: "Production support", detail: "Helped investigate and resolve incidents affecting the platform’s main search system. Supported AWS modernization and migrations involving EC2, ECS, and Application Load Balancers." },
     ],
   },
 ];

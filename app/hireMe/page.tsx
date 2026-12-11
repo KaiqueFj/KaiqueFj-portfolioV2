@@ -1,5 +1,5 @@
-import HireMe from "../_components/hireMe/HireMe";
+import { permanentRedirect } from "next/navigation";
 
-export default function page() {
-  return <HireMe />;
+export default function HireMePage() {
+  permanentRedirect("/#contact");
 }

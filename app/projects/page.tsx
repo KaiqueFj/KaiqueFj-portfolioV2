@@ -1,19 +1,35 @@
-import { projects } from "@/app/data/projectsData";
-import ProjectCard from "../_components/Project/ProjectCard";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
-export default function page() {
+import ProjectCard from "@/app/_components/Project/ProjectCard";
+import { archivedProjects, featuredProjects } from "@/app/data/projectsData";
+import { pageMetadata } from "@/app/data/site";
+
+const description = "Case studies in booking automation, multimodal monitoring, and real-time messaging.";
+
+export const metadata = pageMetadata("Projects", description, "/projects");
+
+export default function ProjectsPage() {
   return (
-    <section className="flex flex-col gap-4">
-      <h1 className="text-4xl font-semibold text-primary">Projects</h1>
-      <p className="text-lg text-primary ">
-        Dive deeper into my architecture experiments, distributed systems and production-grade builds.
-      </p>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mt-10">
-        {projects.map((project) => (
-          <ProjectCard key={project.title} {...project} />
-        ))}
+    <div className="site-width index-page">
+      <h1>Projects</h1>
+      <p className="page-intro">{description}</p>
+      <div className="project-grid">
+        {featuredProjects.map((project) => <ProjectCard key={project.slug} project={project} />)}
       </div>
-    </section>
+      <section className="archive" aria-labelledby="archive-title">
+        <h2 id="archive-title" className="section-heading">Earlier projects</h2>
+        <ul className="archive-list">
+          {archivedProjects.map(({ slug, title, description }) => (
+            <li key={slug}>
+              <Link href={`/projects/${slug}`} className="text-link">
+                {title} <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   );
 }

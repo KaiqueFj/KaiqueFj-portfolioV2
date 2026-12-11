@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="270" viewBox="0 0 640 270">
+  <title>AtendeFlow booking flow</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1" fill="#3b665b" opacity=".59"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="m0 0 8 4-8 4Z" fill="#a5f1d1"/>
+    </marker>
+  </defs>
+  <path fill="#0e1a2b" d="M0 0h640v270H0z"/>
+  <path fill="url(#grid)" d="M0 0h640v270H0z"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <g fill="none" stroke="#a5f1d1" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M155 96h18v30h21"/>
+      <path d="M155 174h18v-30h21"/>
+      <path d="M367 135h28"/>
+    </g>
+    <g fill="#15263b" stroke="#3c536c">
+      <rect x="19" y="70" width="136" height="52" rx="11"/>
+      <rect x="19" y="148" width="136" height="52" rx="11"/>
+      <rect x="199" y="94" width="168" height="82" rx="12"/>
+    </g>
+    <rect x="401" y="61" width="220" height="148" rx="13" fill="#152b2c" stroke="#3b665b"/>
+    <path d="M420 109h181" stroke="#3b665b"/>
+    <g fill="#f5f3ed" font-size="24" font-weight="650" text-anchor="middle">
+      <text x="87" y="104">Browser</text>
+      <text x="87" y="182">WhatsApp</text>
+      <text x="283" y="132">Interpret</text>
+      <text x="511" y="94">Booking engine</text>
+    </g>
+    <g fill="#b4c1d4" font-size="20">
+      <text x="283" y="157" text-anchor="middle">AI model</text>
+      <text x="427" y="135">Recheck slot</text>
+      <text x="427" y="162">Confirm request</text>
+      <text x="427" y="189">Handle retries</text>
+    </g>
+  </g>
+</svg>

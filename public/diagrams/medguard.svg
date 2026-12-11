@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="270" viewBox="0 0 640 270">
+  <title>MedGuard data flow</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1" fill="#435d7f" opacity=".59"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="m0 0 8 4-8 4Z" fill="#adcfff"/>
+    </marker>
+  </defs>
+  <path fill="#0e1a2b" d="M0 0h640v270H0z"/>
+  <path fill="url(#grid)" d="M0 0h640v270H0z"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <g fill="none" stroke="#adcfff" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M197 63h18v61h25"/>
+      <path d="M197 135h43"/>
+      <path d="M197 207h18v-61h25"/>
+      <path d="M385 112h22v-47h32"/>
+      <path d="M445 205h-38v-52h-16"/>
+      <path d="M385 177h9v49h45"/>
+    </g>
+    <g fill="#15263b" stroke="#435d7f">
+      <rect x="19" y="39" width="178" height="48" rx="10"/>
+      <rect x="19" y="111" width="178" height="48" rx="10"/>
+      <rect x="19" y="183" width="178" height="48" rx="10"/>
+      <rect x="246" y="89" width="139" height="92" rx="12" fill="#1b304b"/>
+      <rect x="445" y="32" width="176" height="66" rx="11"/>
+      <rect x="445" y="178" width="176" height="66" rx="11"/>
+    </g>
+    <g fill="#f5f3ed" font-size="23" font-weight="650" text-anchor="middle">
+      <text x="108" y="71">Vital signs</text>
+      <text x="108" y="143">Video motion</text>
+      <text x="108" y="215">Audio transcripts</text>
+      <text x="315" y="131">FastAPI</text>
+      <text x="533" y="61">PostgreSQL</text>
+      <text x="533" y="207">Streamlit</text>
+    </g>
+    <g fill="#b4c1d4" font-size="18" text-anchor="middle">
+      <text x="315" y="159">Process inputs</text>
+      <text x="533" y="83">Event store</text>
+      <text x="533" y="229">Review dashboard</text>
+    </g>
+  </g>
+</svg>

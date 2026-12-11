@@ -1,21 +1,20 @@
-export interface Technology {
-  name: string;
-}
+type ProjectDiagram = {
+  src: string;
+  alt: string;
+  caption: string;
+};
 
-export interface Link {
-  name: string;
-  link: string;
-}
-
-export interface ProjectCardProps {
+export type Project = {
   slug: string;
-  imageSrc: string;
   title: string;
-  date: string;
-  highlights: string[];
   description: string;
-  problemSolved: string;
-  solution: string;
-  technologies: Technology[];
-  links: Link[];
-}
+  status: string;
+  stack: readonly string[];
+  repository: string;
+  context: string;
+  decision: string;
+  evidence: string;
+  replay?: readonly string[];
+  evidenceLinks: readonly { label: string; href: string }[];
+  diagram: ProjectDiagram;
+};

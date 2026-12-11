@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="270" viewBox="0 0 640 270">
+  <title>Super Chat event and storage flow</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1" fill="#694f4b" opacity=".59"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="m0 0 8 4-8 4Z" fill="#ffccab"/>
+    </marker>
+  </defs>
+  <path fill="#0e1a2b" d="M0 0h640v270H0z"/>
+  <path fill="url(#grid)" d="M0 0h640v270H0z"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <g fill="none" stroke="#ffccab" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M164 125h60"/>
+      <path d="M410 109h24V66h27"/>
+      <path d="M410 158h24v46h27"/>
+    </g>
+    <g fill="#15263b" stroke="#3c536c">
+      <rect x="19" y="93" width="145" height="64" rx="11"/>
+      <rect x="467" y="30" width="154" height="72" rx="11"/>
+      <rect x="467" y="168" width="154" height="72" rx="11"/>
+    </g>
+    <rect x="230" y="88" width="180" height="92" rx="12" fill="#382d32" stroke="#694f4b"/>
+    <g fill="#f5f3ed" font-size="23" font-weight="650" text-anchor="middle">
+      <text x="91" y="119">Chat client</text>
+      <text x="320" y="127">Socket.IO</text>
+      <text x="544" y="60">MongoDB</text>
+      <text x="544" y="198">Chat room</text>
+    </g>
+    <g fill="#b4c1d4" font-size="18" text-anchor="middle">
+      <text x="91" y="143">Send event</text>
+      <text x="320" y="154">Node.js handler</text>
+      <text x="544" y="84">1. Save message</text>
+      <text x="544" y="222">2. Emit update</text>
+    </g>
+  </g>
+</svg>

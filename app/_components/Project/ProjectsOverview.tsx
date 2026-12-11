@@ -1,58 +1,47 @@
-"use client";
-
-import { projects } from "@/app/data/projectsData";
-import { ArrowRightIcon } from "@heroicons/react/16/solid";
-import { Code2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import Reveal from "../motion/Reveal";
-import { staggerContainer } from "../motion/variants";
-import ProjectCard from "./ProjectCard";
+
+import { featuredProjects } from "@/app/data/projectsData";
+
+const summaries: Record<string, string> = {
+  atendeflow: "A scheduling assistant that gives the model responsibility for interpreting requests. A shared booking engine rechecks availability, requires confirmation, and prevents duplicate bookings on retries.",
+  "medguard-ai": "A FastAPI pipeline turns synthetic vital signs, video motion, and audio transcripts into PostgreSQL events that a Streamlit dashboard can review.",
+  "super-chat": "The Node.js server saves direct messages to MongoDB before broadcasting them over Socket.IO, so returning clients can load the same history.",
+};
 
 export default function ProjectsOverview() {
-  const featuredProjects = projects.slice(0, 2);
-  const remainingCount = projects.length - 2;
-
   return (
-    <section className="flex flex-col  mt-24 gap-12">
-      <div className="flex items-center gap-4">
-        <div className="p-3 rounded-xl bg-accent/80">
-          <Code2 className="h-6 w-6 text-primary" />
-        </div>
-        <h2 className="text-2xl font-semibold text-primary">Projects Delivered</h2>
+    <section className="site-width selected-section" id="selected-work" aria-labelledby="selected-work-title">
+      <div className="section-bar">
+        <h2 id="selected-work-title" className="section-heading">Selected work</h2>
+        <Link className="text-link" href="/projects">All projects <ArrowRight size={16} aria-hidden="true" /></Link>
       </div>
-
-      <Reveal variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-[1fr_1fr_0.6fr] gap-8">
+      <ul className="selected-list" role="list" data-reveal-group>
         {featuredProjects.map((project) => (
-          <Reveal
-            className="bg-surface border border-secondary/40 hover:border-accent rounded-2xl  backdrop-blur-md"
-            key={project.title}
-          >
-            <ProjectCard key={project.title} {...project} variant="default" />
-          </Reveal>
-        ))}
-
-        <Reveal className="flex h-full gap-8">
-          <Link
-            href="/projects"
-            className="group flex flex-col justify-center items-center rounded-2xl bg-accent/70 border border-primary p-10 text-center transition-all duration-300 hover:bg-accent/60 hover:-translate-y-1 hover:shadow-xl"
-          >
-            <span className="text-5xl font-bold text-primary mb-4 transition-transform duration-300 group-hover:scale-110">
-              +{remainingCount}
-            </span>
-
-            <h3 className="text-lg font-semibold text-primary mb-2">Explore My Showcase</h3>
-
-            <p className="text-sm text-primary mb-6 max-w-xs">
-              Dive deeper into my architecture experiments and production builds.
-            </p>
-
-            <div className="flex items-center gap-2 text-primary font-medium">
-              View All Projects
-              <ArrowRightIcon className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-2" />
+          <li className="selected-project" key={project.slug} data-project={project.slug} data-reveal>
+            <div className="selected-copy">
+              <p className="selected-status">{project.status}</p>
+              <h3>{project.title}</h3>
+              <p className="selected-description">{summaries[project.slug] ?? project.description}</p>
+              <div className="selected-actions">
+                <Link className="text-link" href={`/projects/${project.slug}`}>
+                  Case study<span className="sr-only"> for {project.title}</span> <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+                <a className="text-link" href={project.repository}>
+                  GitHub<span className="sr-only"> for {project.title}</span> <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              </div>
             </div>
-          </Link>
-        </Reveal>
-      </Reveal>
+            {project.slug === "atendeflow" && (
+              <figure className="selected-figure">
+                <Image src={project.diagram.src} alt={project.diagram.alt} width={640} height={270} loading="eager" />
+                <figcaption>One booking engine for the browser and WhatsApp test integration.</figcaption>
+              </figure>
+            )}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

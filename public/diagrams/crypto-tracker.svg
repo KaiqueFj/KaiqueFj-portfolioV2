@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="270" viewBox="0 0 640 270">
+  <title>Crypto Tracker market data flow</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1" fill="#456089" opacity=".59"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="m0 0 8 4-8 4Z" fill="#adcfff"/>
+    </marker>
+  </defs>
+  <path fill="#0e1a2b" d="M0 0h640v270H0z"/>
+  <path fill="url(#grid)" d="M0 0h640v270H0z"/>
+  <g fill="none" stroke="#adcfff" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M179 135h43"/>
+    <path d="M413 111h22V79h20"/>
+    <path d="M413 159h22v33h20"/>
+  </g>
+  <g fill="#15263b" stroke="#3c536c">
+    <rect x="19" y="92" width="160" height="86" rx="11"/>
+    <rect x="461" y="42" width="160" height="74" rx="11"/>
+    <rect x="461" y="155" width="160" height="74" rx="11"/>
+  </g>
+  <rect x="228" y="86" width="185" height="98" rx="12" fill="#1b304b" stroke="#456089"/>
+  <g text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">
+    <g fill="#f5f3ed" font-size="23" font-weight="650">
+      <text x="99" y="127">CoinGecko</text>
+      <text x="320" y="127">Express</text>
+      <text x="541" y="73">Market view</text>
+      <text x="541" y="186">Error page</text>
+    </g>
+    <g fill="#b4c1d4" font-size="18">
+      <text x="99" y="154">Market data</text>
+      <text x="320" y="154">View controller</text>
+      <text x="541" y="97">Overview or coin</text>
+      <text x="541" y="210">Empty or failed</text>
+    </g>
+  </g>
+</svg>

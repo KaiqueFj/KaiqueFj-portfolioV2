@@ -1,30 +1,26 @@
 import SelectedProject from "@/app/_components/Project/SelectedProject";
 import { projects } from "@/app/data/projectsData";
+import { pageMetadata } from "@/app/data/site";
 import { notFound } from "next/navigation";
 
-interface Props {
-  params: {
-    slug: string;
-  };
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return projects.map(({ slug }) => ({ slug }));
+}
+
+async function getProject(params: Props["params"]) {
+  const { slug } = await params;
+  const project = projects.find((entry) => entry.slug === slug);
+  if (!project) notFound();
+  return project;
+}
+
+export async function generateMetadata({ params }: Props) {
+  const { title, description, slug } = await getProject(params);
+  return pageMetadata(title, description, `/projects/${slug}`);
 }
 
 export default async function ProjectPage({ params }: Props) {
-  const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
-
-  if (!project) return notFound();
-
-  return (
-    <section className="max-w-7xl mx-auto px-6 ">
-      <div className="flex gap-10">
-        <SelectedProject {...project} />
-      </div>
-    </section>
-  );
-}
-
-export function generateStaticParams() {
-  return projects.map((project) => ({
-    slug: project.slug,
-  }));
+  return <SelectedProject project={await getProject(params)} />;
 }
