@@ -5,7 +5,7 @@ import { site } from "@/app/data/site";
 
 export function SiteHeader() {
   return (
-    <header className="site-header" id="top">
+    <header className="site-header">
       <div className="site-width header-inner">
         <Link href="/" className="brand">
           <span className="brand-mark" aria-hidden="true">KF</span>

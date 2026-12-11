@@ -54,6 +54,8 @@ main { flex: 1; }
 
 .skip-link:not(:focus) { clip-path: inset(50%); }
 
+html { scroll-padding-top: 4.6rem; }
+
 [id] { scroll-margin-top: 1rem; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -61,6 +63,9 @@ main { flex: 1; }
 }
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   border-bottom: 1px solid var(--line);
   background: #0c1321;
 }
@@ -648,6 +653,7 @@ main { flex: 1; }
 }
 
 @media (max-width: 499px) {
+  html { scroll-padding-top: 5.8rem; }
   .header-inner { flex-direction: column; align-items: flex-start; gap: 0.12rem; padding-top: 0.7rem; }
   .primary-nav { width: 100%; justify-content: space-between; gap: 0.5rem; }
   .hero-inner { padding-block: 1.7rem 1.95rem; }
