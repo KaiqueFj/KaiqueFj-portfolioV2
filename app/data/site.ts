@@ -10,7 +10,7 @@ export const site = {
   github: "https://github.com/KaiqueFj",
   resume: "/Cv/Kaique Ferraz de Jesus - CV - EN.pdf",
   description:
-    "I build APIs and web applications, automate production recovery, and apply AI to solve real-world problems engineering problems.",
+    "I build APIs and web applications, automate production recovery, and apply AI to solve engineering problems.",
 };
 
 export function pageMetadata(title: string, description: string, path: string): Metadata {
